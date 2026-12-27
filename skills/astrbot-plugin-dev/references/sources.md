@@ -23,6 +23,8 @@
 
 2026-12-22 复查：`master@c42c945a` 比新标签多 54 个提交（12-18 ~ 12-22 有 35 个），无新标签，发布基线仍为 `v4.30.5`。其中 12 项清单来源有未发布变化：官方文档完成 v4.30 双语同步与内容修订——`plugin-new.md` 的元数据示例补上 `dependencies:` 依赖声明注释，`plugin-config.md` 新增 `select_providers` / `select_agent_configs` / `select_plugin_set` 三个 `_special` 选择器与 `condition`、`readonly`、`show_key` 通用字段，`ai/models.md` 记录 `get_using_provider_async` 等异步取实例方法（同步版本标记弃用）及按 ID / 类型枚举提供商的接口，`ai/tools.md` 记录异步 `activate_llm_tool_async` / `deactivate_llm_tool_async`，`ai/conversations.md` 新增 `fork_conversation()` 与 `create_event_writer()` 两个高级写入接口并把 `ContentPart` 导入路径改为 `astrbot.api.agents`，`ai/agent.md` 明确 `session_id` 仍是 `conversation_id` 的弃用别名（传入触发 `DeprecationWarning`，同时取值不同抛 `ValueError`）；`tool_loop_agent()` 不再把本地网络策略提示注入 system_prompt，改为仅在工具失败时上报（#12013）；`create_event_writer()` 支持独立追加跳过历史加载。另外 `c42c945a` 修正了本地权限矩阵的说明：文件访问范围只覆盖内置本地文件与代码执行工具，不覆盖 MCP 或插件工具（该说明位于清单外沙箱文档）。以上均为未发布内容，快照锁与发布基线不移动，指南仍按 `v4.30.5` 行为描述；技能参考文档未引用这些新接口，无需改写正文。 [标签后提交](https://github.com/AstrBotDevs/AstrBot/compare/v4.30.5...c42c945a)
 
+2026-12-27 复查：`master@f39e1ce7` 自上次记录增加 27 个提交，共领先 `v4.30.5` 82 个提交。其中 5 项清单来源有变化，涉及应用初始化时机、插件发现时报错，以及工具调用与流式输出相关实现。另有 Misskey 提及转换与 Telegram 分段发送修正。发布基线仍为 `v4.30.5`。 [本轮提交对比](https://github.com/AstrBotDevs/AstrBot/compare/c42c945a...f39e1ce713f92a3a7ebf1640b6a718d488927f44)
+
 官方 AI 指南已拆分为模型、工具、Agent、对话和人格。原可视化视图入口已拆分为独立页面、消息组件、工作台、共享 Bridge 和 Web API。清单记录新旧入口、公开模块与实现路径，便于核对兼容性。
 
 旧的单篇 `plugin.md` 仅作为历史兼容入口，不将其过时示例混入新 API 指导。没有抓取部署、模型接入、HTTP OpenAPI 或平台适配器开发的整站文档；需要这些任务时查看对应官方资料。

@@ -3,8 +3,8 @@ name: material3-expressive
 description: 为 Android Jetpack Compose 应用接入、实现和迁移 Material 3 Expressive，涵盖 AndroidX Material 3 依赖、主题、动效、Expressive 组件、响应式导航和实验性 API。适用于明确采用 Material 3 Expressive 或开发其 Compose 组件的项目。
 license: AGPL-3.0-or-later
 metadata:
-  version: "1.0.0"
-  documentation_snapshot: "2026-12-22"
+  version: "1.0.1"
+  documentation_snapshot: "2026-12-27"
 ---
 
 # Material 3 Expressive 开发指南

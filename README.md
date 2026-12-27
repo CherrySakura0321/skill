@@ -91,7 +91,7 @@ npx --yes skills add . --skill coui-guidance --agent universal --global --yes
 
 ## liquid-glass-ui
 
-Liquid Glass UI 开发指南面向 React 19 与 Tailwind CSS v4 项目，涵盖 22 个组件 / 功能与底层原语的 Registry 安装、导入路径分离、光学定制、`dom-snapshot` 限制及排查。技能 **1.2.0** 固定于默认分支 `eb79ea77`，同步文档变更版 `3.4.26`，新增 `GlassCarousel` 轮播与 `GlassCounter` 数字滚轮；上游无 npm 发布版，不把文档号当作发布版。 [固定源码](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf) · [官方文档](https://liquidglass.onemorethink.dev/docs) · [来源与版本](skills/liquid-glass-ui/references/sources.md)
+Liquid Glass UI 开发指南面向 React 19 与 Tailwind CSS v4 项目，涵盖注册表安装、组件导入、玻璃表面选择与渲染排查。技能 **1.3.0** 固定于默认分支 `2107a389`，对应文档变更版 `4.0.5`，包含 `GlassTabBar` 悬浮导航、卡片表面和长列表筛选。 [固定源码](https://github.com/bilalgursen/liquid-glass/tree/2107a389cc0afecacc98e94c3ebb935123eea4d9) · [官方文档](https://liquidglass.onemorethink.dev/docs) · [来源与版本](skills/liquid-glass-ui/references/sources.md)
 
 在仓库根目录从本地安装：
 
@@ -103,7 +103,7 @@ npx --yes skills add . --skill liquid-glass-ui --agent universal --global --yes
 
 ## material3-expressive
 
-面向 Android Jetpack Compose 的 Material 3 Expressive 开发指南，涵盖 BOM 和 SDK 兼容、动态配色、排版与动效、Expressive 组件、自适应布局及迁移。技能 **1.0.0** 以已发布的 AndroidX Material 3 `1.5.0` 为基线，附有同步状态页示例。 [官方发布说明](https://developer.android.com/jetpack/androidx/releases/compose-material3) · [来源与版本](skills/material3-expressive/references/sources.md)
+面向 Android Jetpack Compose 的 Material 3 Expressive 开发指南，涵盖 BOM 和 SDK 兼容、动态配色、排版与动效、Expressive 组件、自适应布局及迁移。技能 **1.0.1** 以 AndroidX Material 3 `1.5.0` 为稳定基线，补充 `1.6.0-alpha03` 的工具链要求与默认强调字阶变更，附有同步状态页示例。 [官方发布说明](https://developer.android.com/jetpack/androidx/releases/compose-material3) · [来源与版本](skills/material3-expressive/references/sources.md)
 
 在仓库根目录从本地安装：
 
@@ -291,7 +291,7 @@ python scripts/smoke_install.py --skill skills/napcat-api-dev
 
 `coui-guidance` 保留 COUI 的 Apache-2.0 来源归属和许可正文，改写说明见 [NOTICE.txt](skills/coui-guidance/NOTICE.txt)。
 
-`liquid-glass-ui` 保留 `bilalgursen/liquid-glass`（及其内嵌 Distortion Waves 归属）的 MIT 来源归属和许可正文（见 [LICENSE-MIT.txt](skills/liquid-glass-ui/LICENSE-MIT.txt)），说明见 [NOTICE.txt](skills/liquid-glass-ui/NOTICE.txt)。
+`liquid-glass-ui` 保留 `bilalgursen/liquid-glass`（及其内嵌 Distortion Waves、unzoid/liquid-glass 归属）的 MIT 来源归属和许可正文（见 [LICENSE-MIT.txt](skills/liquid-glass-ui/LICENSE-MIT.txt)），说明见 [NOTICE.txt](skills/liquid-glass-ui/NOTICE.txt)。
 
 `material3-expressive` 保留 AndroidX Compose Material 3 的 Apache-2.0 来源归属和许可正文，说明见 [NOTICE.txt](skills/material3-expressive/NOTICE.txt)。
 

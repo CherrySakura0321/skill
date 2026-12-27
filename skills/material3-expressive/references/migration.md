@@ -11,7 +11,7 @@
 
 - `1.5.0` 的 `MaterialExpressiveTheme`、`MotionScheme`、波浪进度条和本文示例中的按压形状按钮可直接使用。遇到特定重载要求 opt-in 时，按目标源码的注解处理。
 - `LoadingIndicator`、`ContainedLoadingIndicator` 和 `MaterialShapes` 在 `1.5.0` 需 `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`；`AppBarWithSearch`、`BottomSheet` 与 `ModalBottomSheet` 需 `@OptIn(ExperimentalMaterial3Api::class)`。把 opt-in 放在实际使用的函数或边界组件。
-- 明确使用预览版时另查对应发布说明。例如 `Shapes.full` 和 `Shapes.none` 是 `1.6.0-alpha02` 新增；带 `value` / `onValueChange` 的 `TextField` 和 `OutlinedTextField` 重载从 `1.6.0-alpha01` 开始标记废弃。仅迁移已有项目的相关调用。
+- 明确使用预览版时另查对应发布说明。例如 `Shapes.full` 和 `Shapes.none` 是 `1.6.0-alpha02` 新增；带 `value` / `onValueChange` 的 `TextField` 和 `OutlinedTextField` 重载从 `1.6.0-alpha01` 开始标记废弃。从 `1.6.0-alpha03` 起，默认强调字阶使用 Material 的强调字阶定义。若现有界面需保留原字阶，请显式传入对应的 `*Emphasized` 样式，并检查时间选择器等使用强调字阶的组件。 [alpha03 发布说明](https://developer.android.com/jetpack/androidx/releases/compose-material3#1.6.0-alpha03)
 
 ## 常见问题
 

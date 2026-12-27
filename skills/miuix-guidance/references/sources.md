@@ -20,6 +20,8 @@ RC 5 到 RC 6 有 13 个提交，原 54 项固定来源中 12 项内容变化。
 
 2026-12-22 复查：`main@b316aa37` 又领先 `25f832fc` 二十九个提交（12-18 ~ 12-21），无新标签，Maven Central 最新发布仍为 `0.9.5-rc06`。导航玻璃组件有一组未发布的 insets 修正：Glass 导航轨与玻璃顶栏 insets 对齐（`b377ea89`）、展开的 Glass 导航轨尊重底部 insets（`3f4bd3ec`）、导航栏底部间距对齐（`797f6c2e`）、底部间隙改由屏幕圆角半径推导（`ac88df87`，#546），对应清单 58 项中 7 项来源变化（`GlassNavigationBar.kt`、`GlassTopAppBar.kt`、四篇玻璃组件中文文档与 `gradle/libs.versions.toml`）。其余库代码：squircle 路径保证凸性并缓存角轮廓（#530）、颜色滑块支持点按选择与移动动画、`GlassSearchOverlay` 查询状态可提升（#540）、玻璃下拉组件统一构建（#543）、新增 miuix 图标（#545）、Android 对话框系统栏外观随主题（#534）；另修 Snackbar 关闭方向、NumberPicker 间距、滑块偏好值对齐，依赖升级 nucleus 3.0.9 与 activity-compose 1.13.1。rc06 指南所述底部导航栏 Insets 行为按发布构件仍然成立；以上修正不宣称 rc06 已包含，快照锁与示例依赖不动。 [提交对比](https://github.com/compose-miuix-ui/miuix/compare/25f832fc...main)
 
+2026-12-27 复查：`main@11f6898c` 自上次记录增加 10 个提交，清单中有 15 项来源变化。开发分支为多个控件统一连续圆角与边缘高光，新增 `GlassActionBar` 和 `Checkbox` 的 Boolean 重载，并修正底部弹层回弹期间的退出动画。标签和 Maven Central 的最新候选版本仍为 `0.9.5-rc06`。 [本轮提交对比](https://github.com/compose-miuix-ui/miuix/compare/b316aa37...11f6898ce364ff38a8b5f4bfb0e0c3a66094aa06)
+
 在维护仓库中，现有抓取工具支持此技能的 manifest。以下命令将固定源文件下载到新的缓存目录并验证 blob；缓存不分发：
 
 ```bash

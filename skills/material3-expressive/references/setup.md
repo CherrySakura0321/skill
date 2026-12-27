@@ -20,7 +20,7 @@ dependencies {
 | 版本 | 用途 | 该 Android AAR 的发布要求 |
 | --- | --- | --- |
 | `1.5.0` | 本技能稳定基线，主题和多项 Expressive 组件已稳定 | `minSdk 24`、`compileSdk 37`、AGP `9.1.0` 或更高 |
-| `1.6.0-alpha02` | 预览版，用于明确需要的新增能力 | `minSdk 24`、`compileSdk 37.2`、AGP `9.4.0` 或更高 |
+| `1.6.0-alpha03` | 预览版，用于明确需要的新增能力 | `minSdk 24`、`compileSdk 37.2`、AGP `9.4.0` 或更高 |
 
 这些是 Material 3 AAR 自身的声明。BOM 选中的其他组件与传递依赖可能要求更新的工具链。例如上面的 BOM 还选用 Compose UI `1.13.0`，其 Android AAR 要求 `compileSdk 37.1`。以消费模块的 AAR 检查和 Manifest 合并结果为准。版本调整涉及项目支持的设备范围时，保留项目当前约束并选兼容版本，除非任务明确要求改变支持范围。 [构件核对](sources.md)
 

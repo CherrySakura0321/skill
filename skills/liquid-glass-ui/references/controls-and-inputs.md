@@ -1,6 +1,6 @@
 # 交互控件、表单与输入组件
 
-> 覆盖按钮、状态操作、选项卡、微章、滑块解锁、卡片、按钮组、WebGL2 原生画布表单控件、输入框、全局搜索、轮播浏览与数字滚轮。
+> 覆盖按钮、状态操作、分段选项卡、悬浮导航栏、微章、滑块解锁、卡片、按钮组、WebGL2 原生画布表单控件、输入框、全局搜索、轮播浏览与数字滚轮。
 
 ## 目录与导入路径速查
 
@@ -9,6 +9,7 @@
 | `GlassButton` | 是 | `@/components/liquid-glass/glass-button` |
 | `GlassActionButton` | 是 | `@/components/liquid-glass/glass-action-button` |
 | `GlassTabs`、`GlassLens` | 是 | `@/components/liquid-glass/glass-tabs`、`glass-lens` |
+| `GlassTabBar`、`GlassTabBarPanel` | **否** | `@/components/liquid-glass/glass-tab-bar` |
 | `GlassBadge` | 是 | `@/components/liquid-glass/glass-badge` |
 | `GlassSlideToConfirm` | 是 | `@/components/liquid-glass/glass-slide-to-confirm` |
 | `GlassCard` | 是 | `@/components/liquid-glass/glass-card` |
@@ -33,6 +34,7 @@
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 高度与内边距，常见工具栏配 `'sm'` (32px) 或 `'md'` (40px) |
 | `icon` | `ReactNode` | — | 按钮图标；传 `'icon'` 时切勿手动设定 SVG 宽高 |
 | `iconPosition` | `'start' \| 'end'` | `'end'` | 图标位于文字前还是后 |
+| `surface` | `'hybrid' \| 'frosted' \| 'liquid'` | 继承或 `hybrid` | 有自定义着色且无表面设置时回到 `liquid` |
 | `tint` | `number` | 见材质默认 | 表面着墨强度（`0`–`1`） |
 | `pull` | `boolean` | `true` | 是否启用指针粘滞与拖拽变形 |
 | `asChild` | `boolean` | `false` | 组合到唯一子元素（如 `<a href="...">`）上 |
@@ -60,6 +62,7 @@
 | `sweep` | `boolean \| GlassActionSweep` | `false` | 成功后跨屏光带/波浪切屏；传 `{ change, from, colors, tune }` 可在波浪扫过时切换路由或状态。`3.4.10` 起等待期间页面不再持续前倾，成功时才向波浪出发侧轻微倾入，光带先聚拢再扫过 |
 | `material` / `size` / `tint` | 同按钮（`size` 含 `'sm' \| 'md' \| 'lg'`） | `'clear'` / `'md'` | 不含 `'xl'` |
 
+- `GlassActionButton` 由 UI SDK 提供按钮交互、等待状态和键盘焦点。按需安装或复制时确认两项 UI SDK 依赖。
 - `GlassActionSweep.change` 会在浏览器 View Transition 中执行：若为同步状态变更或路由跳转，需保证 `change()` 返回或 resolve 时新视图已经渲染完毕。
 
 ---
@@ -82,16 +85,26 @@
 
 ---
 
+## GlassTabBar（Navigate）
+
+通过 `tab-bar` 注册表条目或整包装入，直接从 `@/components/liquid-glass/glass-tab-bar` 导入。用于应用一级分区。选中标记可抬起为透镜，拖到两端外侧时栏体伸展后回弹。
+
+- `items` 每项传 `{ value, label, icon, disabled? }`。提供 `aria-label`。受控使用 `value` 和 `onValueChange`，非受控可传 `defaultValue`，默认选第一项。
+- 需要联动内容时，在组件内部按值放置 `<GlassTabBarPanel value="…">`；面板默认保留挂载状态。
+- `surface` 控制栏体，`lens="frosted" | "liquid"` 控制选中透镜。默认透镜随栏体选型，`liquid` 栏体用 `liquid`，其余用 `frosted`。
+
+---
+
 ## GlassBadge（Flow）与 GlassCard（Hold）
 
 - **`GlassBadge`**：胶囊微章，仅接受 **`children: string`**，**严格只放单个词或简短数字标签**（文本长过槽宽时会启用跑马灯流速 `speed`，默认 `0.4`；过长会截断/循环破坏辨识）。支持 `dotColor?: string`（前导小圆点色）、`tint?: number`（默认 `0.82`）。
-- **`GlassCard`**：纯玻璃容器组件，可配 `material`（默认 `'clear'`）、`tint`（默认模块内 `0.85`）、`blur`（默认 `3`）、`live`（`false`；下方若持续有视频/动画流动再开 `live` 以实时采样）、`optics?: GlassOptics`。
+- **`GlassCard`**：默认使用磨砂 `frosted`。用 `surface="clear"` 保留清晰背板与边缘折射。磨砂的 `tintAmount` 可取 `"clear"`、`"default"`、`"tinted"` 或 0–1，`tintColor` 用 CSS 颜色（透明度决定染色强度）。磨砂和清晰两种表面都能自动适应背景来保持文字可读，按需用 `adaptive={false}` 关闭。原卡片外观可用 `surface="liquid"`，用 `tint`、`blur`、`optics` 调整；背景有连续动画或视频时才打开 `live`。
 
 ---
 
 ## GlassSlideToConfirm（Drag）
 
-向右拖拽玻璃滑块触发不可逆确认（解锁、支付、危险提交），松手阈值未达时弹性回弹。
+向右拖拽玻璃滑块确认，松手后未满足确认条件时回弹。UI SDK Slider 提供键盘、焦点与读屏交互。默认外观的滑块静止时呈清晰玻璃，使用 `liquid` Provider 可保留白色静止滑块。
 
 | Prop | 类型与可选项 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -125,7 +138,7 @@
 
 ## WebGL2 原生画布表单控件（`controls/*`）
 
-`RangeSlider`、`Switch`、`Checkbox` 直接运行于独立 WebGL2 画布引擎，各自内部由 `@ui-sdk/react` 驱动键盘、表单 `name`、标签与 `aria-*`，**未从 `index.ts` 重导出**。
+`RangeSlider`、`Switch`、`Checkbox` 直接运行于独立 WebGL2 画布引擎，各自内部由 `@ui-sdk/react` 驱动键盘、表单 `name`、标签与 `aria-*`，**未从 `index.ts` 重导出**。无 WebGL2 时使用 CSS 轨道、滑块或复选框，表单语义仍由 UI SDK 提供；拖动中设为 `disabled` 的 `Switch` 会取消该次切换。
 
 ### RangeSlider
 

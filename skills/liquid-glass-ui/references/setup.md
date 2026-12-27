@@ -1,6 +1,6 @@
 # 接入、依赖与主题变量
 
-> 固定于 `bilalgursen/liquid-glass` 提交 `eb79ea77`；文档变更版 `3.4.26`。上游 `package.json` 与 Registry JSON 均无版本字段，不存在 npm 发布版。
+> 固定于 `bilalgursen/liquid-glass` 提交 `2107a389`；文档变更版 `4.0.5`。上游 `package.json` 与 Registry JSON 均无版本字段，不存在 npm 发布版。
 
 ## 运行前提
 
@@ -8,7 +8,7 @@
 - **路径别名 `@/`**：默认指向项目源码根目录（如 `src/`），且组件安装在 `@/components/liquid-glass`。
 - **`'use client'` 指令**：所有组件与底层原语文件均已包含 `'use client'`，服务端渲染会先输出静态结构并在客户端接管，无需手动包一层 `ClientOnly` 或 `typeof window` 分支。
 - **无需单独导入样式表**：`<GlassStyles />`（由 `GlassLayer` / `GlassPopupAnchor` 自动注入一次）与 `SWEEP_CSS`（由 `sweepPage` 自动注入）会自动写入必要的 `<style>` 标签。
-- **图形接口**：支持 WebGL2 的现代浏览器渲染完整折射、色散与粘连；无 WebGL2 环境下所有组件自动退化为平滑 CSS 毛玻璃。
+- **图形接口**：支持 WebGL2 的现代浏览器渲染完整折射、色散与粘连；无 WebGL2 环境时组件使用 CSS 外观，开关、复选框与滑块保留基本形状和交互。
 - **框架范围**：组件面向 React 19；上游 README 已宣布 Vue、Svelte、Solid、Angular 支持在途，尚不可用，不要在非 React 项目按本文档接入。
 
 ## 安装方式
@@ -16,13 +16,13 @@
 组件库没有单一的 `npm` 组件发布包，通过 `shadcn` CLI 从官方注册表拉取所需源文件，或直接复制上游 `src/components/liquid-glass/` 目录：
 
 ```bash
-# 全量安装（整套组件与 index.ts，含 glass-counter）
+# 全量安装（整套组件与 index.ts，含 GlassTabBar 与 GlassCounter）
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json
 
 # 按需安装单个或几个组件（示例）
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/button.json
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/input.json https://liquidglass.onemorethink.dev/r/dialog.json
-npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/date-reel.json
+npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/tab-bar.json
 ```
 
 > 使用中文文档页可通过官方路径 `https://liquidglass.onemorethink.dev/zh/docs` 访问，但注册表 JSON 与源码 URL 不分语言，统一位于 `https://liquidglass.onemorethink.dev/r/<id>.json`。
@@ -33,14 +33,15 @@ npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/date-reel.json
 
 | Registry ID | 主要导出 | NPM 运行时依赖 | 会拉取的核心源文件（除组件自身外） |
 | --- | --- | --- | --- |
-| `liquid-glass` | 全部组件 + `index.ts` | `@ui-sdk/core`、`@ui-sdk/react` | 全部 38 个源码文件（含 `controls/`、`glass-counter.tsx`、`index.ts`） |
-| `action-button` | `GlassActionButton` | **无（零依赖）** | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts`、`glass-gather.ts`、`glass-sweep.ts`、`glass-wave-*.ts` |
+| `liquid-glass` | 全部组件 + `index.ts` | `@ui-sdk/core`、`@ui-sdk/react` | 全部 42 个源码文件（含 `controls/`、`glass-tab-bar.tsx`、`glass-counter.tsx`、`index.ts`） |
+| `action-button` | `GlassActionButton` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-layer.tsx`、`glass-surface.tsx`、`glass-sweep.ts` 及绘制依赖 |
 | `badge` | `GlassBadge` | **无（零依赖）** | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts` |
-| `slide-to-confirm` | `GlassSlideToConfirm` | **无（零依赖）** | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts` |
-| `card` | `GlassCard` | **无（零依赖）** | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts` |
+| `slide-to-confirm` | `GlassSlideToConfirm` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-layer.tsx`、`glass-surface.tsx` 及绘制依赖 |
+| `card` | `GlassCard` | **无额外 npm 依赖** | `glass-layer.tsx`、`glass-surface.tsx`、`glass-adapt.ts` 及绘制依赖 |
 | `sweep` | `sweepPage`、`sweepFrom`、`warmSweep`、`pullPage`、`SWEEP` | **无（零依赖）** | `engine.ts`、`dom-snapshot.ts`、`glass-gather.ts`、`glass-sweep.ts`、`glass-wave-*.ts` |
 | `button` | `GlassButton` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts` |
 | `tabs` | `GlassTabs`、`GlassLens` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts`、`glass-lens.tsx` |
+| `tab-bar` | `GlassTabBar`、`GlassTabBarPanel` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-tab-bar-motion.ts`、`glass-lens.tsx`、`glass-surface.tsx` 及绘制依赖 |
 | `button-group` | `GlassButtonGroup*` | `@ui-sdk/core`、`@ui-sdk/react` | `glass-layer.tsx`、`engine.ts`、`dom-snapshot.ts`、`glass-popup.tsx` |
 | `slider` | `RangeSlider` | `@ui-sdk/core`、`@ui-sdk/react` | `controls/glass/*`、`controls/Icon.tsx`、`controls/shared.ts`、`engine.ts` |
 | `switch` | `Switch` | `@ui-sdk/core`、`@ui-sdk/react` | `controls/glass/*`、`controls/shared.ts`、`engine.ts` |
@@ -58,7 +59,7 @@ npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/date-reel.json
 
 - `GlassCounter` 没有独立 Registry 条目，随 `liquid-glass.json` 整包分发；`GlassCarousel` 既无独立条目也未包含在 `liquid-glass.json` 中，只能整目录拷贝 `src/components/liquid-glass/` 源码后使用。
 - 安装单项而非整套包时，不会创建 `index.ts`，请直接从具体文件名导入。
-- `shadcn` 固定为上游当前指南指定的 `4.24.1`；Registry URL 仍是可变入口，执行前审查内容，不自动覆盖消费项目已有文件。现场 Registry 通过网页工具可读，Python 直连返回 403；本技能的可复核接口依据为固定源码，而非宣称 CLI 安装实测成功。
+- `shadcn` 固定为上游当前指南指定的 `4.24.1`；Registry URL 仍是可变入口，执行前审查内容，不自动覆盖消费项目已有文件。本轮核对了在线注册表清单及关键单项依赖，组件接口以固定源码为准。
 - 依赖锁表对应上游 `package.json` 的 `@ui-sdk/core@0.1.0-beta.13` 与 `@ui-sdk/react@0.1.0-beta.13`。若手工复制目录，执行 `npm install @ui-sdk/core@0.1.0-beta.13 @ui-sdk/react@0.1.0-beta.13` 即可对齐行为。
 
 ## 图标系统说明
@@ -75,6 +76,20 @@ npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/date-reel.json
 
 - 所有玻璃层与控件会自动监听 `html` / 祖先元素上的 `.dark` 类名或 `[data-theme="dark"]` 属性，无需通过 `theme` prop 强行同步整个页面（`RangeSlider`、`Switch`、`Checkbox` 的 `theme?: 'light' | 'dark'` 仅用于局部覆盖）。
 - 清晰材质（`material="clear"`）绘制后会依据背景亮度实时在宿主节点写入 `data-glass-tone="light" | "dark"`，组件内的文字与图标颜色会自动随之反相。
+
+### 选择玻璃表面
+
+对支持 `surface` 的控件，优先取组件自身设置，其次取最近的 `GlassSurfaceProvider`。多数控件默认 `hybrid`，磨砂延伸到边缘并带高光。单个控件可选 `frosted` 或 `liquid`。支持自定 `tint`、`blur` 或 `optics` 的控件通常在没有指定表面或 Provider 时回到 `liquid`。
+
+```tsx
+import { GlassSurfaceProvider } from '@/components/liquid-glass/glass-surface'
+
+<GlassSurfaceProvider surface="liquid">
+  <Settings />
+</GlassSurfaceProvider>
+```
+
+`GlassCard` 自身默认 `frosted`，另支持 `surface="clear"`。此处的 `surface` 用于选择玻璃外观，`material="tinted"` 用于按宿主 CSS 背景着色。
 
 ### 可调 CSS 自定义属性
 

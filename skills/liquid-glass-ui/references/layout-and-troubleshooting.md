@@ -11,7 +11,7 @@
    - `48px`：`GlassButton` / `GlassButtonGroup` / `GlassTabs` 的 `size="lg"`、`GlassSlideToConfirm` 的 `size="md"`，以及 `GlassSelect` 与 `GlassSearch` 的固定触发高度。
    - 不要使用 `h-*` 或 `scale-*` 强行拉伸或压扁控件（不仅文字和圆角失调，折射网格与点击热区也会错位）。
 3. **Cohesion（粘连融合阈值）与 8px 间距**：
-   - 底层物理引擎会在两个独立玻璃实体相距 **`<= 6px`（`COHESION.reachMax = 6`）** 时自动将它们的轮廓融连成一团液体。
+   - 底层物理引擎会在两个独立玻璃实体相距 **`<= 6px`（`COHESION.reachMax = 6`）** 时会在同一融合范围内合并轮廓。对话框中的按钮只与同一对话框内的按钮融合。
    - 独立按钮、独立开关之间**至少保留 `8px` 间距（Tailwind `gap-2`）** 以避免意外粘连；希望多个相关指令共享一块连续玻璃时，直接改用 `GlassButtonGroup`。
 4. **网格与容器防溢出**：
    - 控件与卡片放入 CSS Grid / Flex 列时，列定义应使用 `minmax(0, 1fr)`，内层包裹块需带 `min-h-0`（尤其配合 `GlassDialogContent` 内部滚动容器、长文本 `truncate` 或 `GlassBadge` 时）。
@@ -60,7 +60,7 @@
 
 源码内部已经把以下四种情况的兜底行为闭环实现：
 
-1. **WebGL2 不可用**：弹出层、层、滑块均退回高半透明白/深色底叠加原生 CSS `backdrop-filter: blur(...)`，交互与阴影正常保持。
+1. **WebGL2 不可用**：浮层和普通玻璃层使用组件的 CSS 外观。`Switch`、`Checkbox` 与 `RangeSlider` 显示纯 CSS 控件，WebGL 上下文持续丢失时也使用该回退。
 2. **首帧绘制完成前 / SSR**：服务端与首帧输出可读性完整的基础结构，不会出现空框闪屏或水合结构不匹配。
 3. **`prefers-reduced-motion: reduce`**：弹簧物理步进自动冻结，跑马灯、`GlassActionButton` / `GlassSlideToConfirm` 流光、页面波浪/聚集效果降级为直接淡入或立即就位。
 4. **背景对比度变化**：`clear` 宿主节点会自动感知底图亮度并在元素上写入 `data-glass-tone="light" | "dark"` 切换字色。
@@ -70,6 +70,9 @@
 ---
 
 ## 故障排查矩阵
+
+- 升级后原有玻璃样式变化时，先检查组件是否由 `hybrid` 或 `frosted` 默认表面接管。需要原有外观时可在相关作用域使用 `GlassSurfaceProvider surface="liquid"`，再复查有自定义 `tint`、`blur`、`optics` 的调用点。
+- 使用键盘 Tab 检查按钮、对话框、通知和输入框的可见焦点。玻璃完成绘制后，宿主会用轮廓呈现键盘焦点。
 
 | 现象 | 常见原因 | 解决方案 |
 | --- | --- | --- |

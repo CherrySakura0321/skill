@@ -13,11 +13,21 @@ src/components/liquid-glass/glass-wave-renderer.ts incorporate Distortion Waves
 0.1.0 by Jakub Antalik (https://libraries.dev/waves), copyright (c) 2026
 Jakub Antalik, under the MIT License.
 
+Upstream glass-surface.tsx, glass-adapt.ts and glass-tab-bar-motion.ts
+use material, adaptation and motion from unzoid/liquid-glass (MIT):
+https://github.com/unzoid/liquid-glass
+The upstream notices credit Glass HQ and unzoid (2026), and ktiays
+(UiUi 2026, IPR 2025–2026, Respring 2024–present). The upstream
+glass-card.tsx also credits 0kzh/glisse (MIT) for part of the liquid card:
+https://github.com/0kzh/glisse
+
 Adaptation updated 2026-12-08: Chinese guidance covering setup, registry
 selection, component APIs and import paths, low-level glass primitives, layout
 discipline, and troubleshooting, backed by an immutable source manifest.
 Adaptation updated 2026-12-17: advanced the snapshot to the default branch
 head and documented GlassCarousel, GlassCounter, the slider lens and value
 drum, the menu opening motion, sweep refinements, and the dom-snapshot
-boundary changes. The adaptations are offered under AGPL-3.0-or-later.
-See LICENSE.txt.
+boundary changes.
+Adaptation updated 2026-12-27: documented GlassTabBar, the surface provider,
+Card and Select changes, UI SDK dependencies, and control fallbacks.
+The adaptations are offered under AGPL-3.0-or-later. See LICENSE.txt.

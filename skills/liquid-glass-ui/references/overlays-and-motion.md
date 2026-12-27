@@ -21,6 +21,8 @@
 
 ---
 
+弹开的对话框、菜单和通知采用与卡片一致的边框处理。文档版 `4.0.5` 起，暗色页面上默认表面的浮层使用与控件相近的灰色，`liquid` 主题继续使用黑色染底。
+
 ## 下拉、菜单与气泡浮层
 
 四个浮层组件均由 `GlassPopup` 引擎把触发器与面板融合成统一玻璃体（支持 `morph`、`stretch`、`grow` 动画，底层由 `@ui-sdk/react` 管理焦点与键盘导航）。
@@ -28,7 +30,7 @@
 ### GlassSelect（Stretch）
 
 - **导入**：`@/components/liquid-glass/glass-select`
-- **Props**：`label: ReactNode`（必填）、`options: GlassSelectOption[]`（`{ value, label, disabled? }`）、`value` / `defaultValue`、`onValueChange`、`placeholder`、`disabled`、`name`、`tempo`、`className`。
+- **Props**：`label: ReactNode`（必填）、`options: GlassSelectOption[]`（`{ value, label, disabled?, group? }`）、`value` / `defaultValue`、`onValueChange`、`placeholder`、`disabled`、`name`、`tempo`、`surface`、`className`。长列表用 `search="搜索…"` 开启内置筛选（该字符串也是搜索框的可访问名称），用 `empty` 定制无匹配提示。
 - 控件固定行高为 `48px`，触发后从原位置拉出选项清单并保持一致宽度或自动适配；`3.4.25` 起较长的选项列表会更早进入滚动，不再无限撑高。
 
 ### GlassDropdownMenu（Open）与按钮组挂载
@@ -140,6 +142,7 @@ if (!ran) {
 
 从 `@/components/liquid-glass` 导入。必须置于具有 `position: relative`（或非 `static`）的宿主元素第一子元素位置；父节点圆角由 `GlassLayer` 自动读取测量。
 
+- **表面与 Provider**：`GlassLayer` 可使用 `surface="liquid" | "frosted" | "hybrid" | "clear"`。组件未指定时继承 `GlassSurfaceProvider`，裸层默认 `liquid`。用 `look` 控制磨砂或清晰表面的浓度、颜色与自适应。
 - **`GlassLayerProps`**：`material = 'clear' | 'tinted'`、`droplet = 'none' | 'apart' | 'merged'`、`tint = 0.6`、`blur = 0`、`backdrop`（背景采集器选择器，通常省略默认 `document.body`）、`live = false`（仅背景是视频/持续动效时设为 `true`）、`slack`（`0` 或 `{ x, y, fixedWidth }`，控制内容变换随动松弛度）、`except`、`trigger`、`disabled = false`、`swell = true`、`pulse`、`pulseHold`、`pull = true`、`restHeight`、`optics?: GlassOptics`。
 - **`GlassOptics` 常见光学项**：
   - 色彩与边框：`tintColor`、`borderColor`、`borderAlpha`、`borderWidth`、`outlineColor`、`outlineAlpha`、`outlineWidth`、`dark?: { tint?, tintColor?, borderColor?, borderAlpha?, outlineColor?, outlineAlpha? }`。`3.2.12` 起玻璃边框按页面实际的绘制方式一次只显示一侧，与 DOM 边框渲染一致
@@ -153,5 +156,5 @@ if (!ran) {
 - `GlassSwap` / `GlassReveal`（与 `GLASS_REVEAL` 缓动类）：文字与图标原地虚化柔和交替而不硬跳尺寸；配合 `--glass-open: 1` 使用。
 - `followGlass(root)`：当外部动画、校验提示或折叠布局移动了同屏相邻玻璃控件，对其公共父容器调用 `followGlass(container)` 让其他玻璃重新定位折射区域。
 - `GlassStyles`：单独使用底层逻辑或自定义容器时手动注入全局核心 CSS 规则（高频使用高层组件时已自动挂载）。
-- `GlassPopup` 原语：`useGlassPopup({ matchWidth, opening, from, tempo })` 返回 `popup` 句柄，触发器内部首位放 `<GlassPopupAnchor popup={popup} />`，浮层内部首位放 `<GlassPopupSurface popup={popup} />`；定位辅助常量 `OVER_CENTER` 与 `OVER_EDGE` 通过 CSS `transform` 对齐锚点，文字逐字回归可用 `<GlassPopupText>`。
+- `GlassPopup` 原语：`useGlassPopup({ matchWidth, opening, from, tempo, surface })` 返回 `popup` 句柄，触发器内部首位放 `<GlassPopupAnchor popup={popup} />`，浮层内部首位放 `<GlassPopupSurface popup={popup} />`；定位辅助常量 `OVER_CENTER` 与 `OVER_EDGE` 通过 CSS `transform` 对齐锚点，文字逐字回归可用 `<GlassPopupText>`。
 - `gatherPage` / `leanPage` / `warmLean`（`glass-gather.ts`）：按向指定视口坐标聚集与波纹形变页面的底层快照工具，`canGather()` 检测当前 WebGL2 支持。
