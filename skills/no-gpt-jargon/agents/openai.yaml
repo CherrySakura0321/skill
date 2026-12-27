@@ -1,0 +1,6 @@
+interface:
+  display_name: "说人话（去 GPT 黑话）"
+  short_description: "界面文案与汇报说人话：去黑话、去系统式说明和说明书式小字"
+  default_prompt: "使用 $no-gpt-jargon，把这些用户可见文案改成人话：去掉黑话、系统式说明和小字说明书。"
+policy:
+  allow_implicit_invocation: true

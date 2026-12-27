@@ -1,0 +1,11 @@
+No-GPT-Jargon Skill
+https://github.com/CherrySakura0321/skill
+
+Original guidance content authored for the skill repository owner
+(CherrySakura0321). It has no upstream documentation source; the
+commit pinned in references/sources.json only records the repository
+state the content was written against. Strings quoted as "before"
+cases come from the author's own projects and are rewritten here.
+
+This skill is distributed under AGPL-3.0-or-later; see LICENSE.txt.
+No warranty is provided.
