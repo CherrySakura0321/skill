@@ -1,0 +1,17 @@
+{
+  "snapshot_date": "2026-12-29",
+  "repository": "sparanoid/chinese-copywriting-guidelines",
+  "commit": "2c2d89c8c7cf8c2b96509e58626e73f6bc223347",
+  "license": "MIT",
+  "requested_url": "https://github.com/sparanoid/chinese-copywriting-guidelines",
+  "sources": [
+    {
+      "path": "README.md",
+      "blob_sha": "e3ad1930e7b19f914fb97108404b4ab1d8e53235",
+      "source_url": "https://github.com/sparanoid/chinese-copywriting-guidelines/blob/2c2d89c8c7cf8c2b96509e58626e73f6bc223347/README.md",
+      "references": [
+        "style-references.md"
+      ]
+    }
+  ]
+}

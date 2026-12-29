@@ -1,0 +1,17 @@
+{
+  "snapshot_date": "2026-12-29",
+  "repository": "holygeek00/humanizer-zh-cn",
+  "commit": "401e372eeb1a91045d15ec21c2d13b9d0f7842ea",
+  "license": "MIT",
+  "requested_url": "https://github.com/holygeek00/humanizer-zh-cn",
+  "sources": [
+    {
+      "path": "SKILL.md",
+      "blob_sha": "899b8a326b1fe6a515a42a2fd63f7ab16577265f",
+      "source_url": "https://github.com/holygeek00/humanizer-zh-cn/blob/401e372eeb1a91045d15ec21c2d13b9d0f7842ea/SKILL.md",
+      "references": [
+        "style-references.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "snapshot_date": "2026-12-29",
+  "repository": "ant-design/ant-design",
+  "commit": "ec7ed864d2cffd107187d6504430638914592ae6",
+  "license": "MIT",
+  "requested_url": "https://ant.design/docs/spec/copywriting-cn",
+  "sources": [
+    {
+      "path": "docs/spec/copywriting.zh-CN.md",
+      "blob_sha": "7f048079db74d0a7e2056c6545fd31ea2945fd90",
+      "source_url": "https://github.com/ant-design/ant-design/blob/ec7ed864d2cffd107187d6504430638914592ae6/docs/spec/copywriting.zh-CN.md",
+      "references": [
+        "style-references.md"
+      ]
+    }
+  ]
+}

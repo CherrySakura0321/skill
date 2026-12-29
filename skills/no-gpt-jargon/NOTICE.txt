@@ -2,10 +2,19 @@ No-GPT-Jargon Skill
 https://github.com/CherrySakura0321/skill
 
 Original guidance content authored for the skill repository owner
-(CherrySakura0321). It has no upstream documentation source; the
-commit pinned in references/sources.json only records the repository
-state the content was written against. Strings quoted as "before"
-cases come from the author's own projects and are rewritten here.
+(CherrySakura0321). It has no single upstream documentation source;
+the commits pinned in references/sources*.json record the repository
+and reference states the content was written against. Strings quoted
+as "before" cases come from the author's own projects and are
+rewritten here.
 
 This skill is distributed under AGPL-3.0-or-later; see LICENSE.txt.
 No warranty is provided.
+
+Modifications dated 2026-12-29: added marketing-copy and AI-phrase
+blacklists, tone and person rules, and a typography baseline, adapted
+from pinned references (ant-design copywriting spec zh-CN,
+sparanoid/chinese-copywriting-guidelines, holygeek00/humanizer-zh-cn,
+all recorded in references/sources-*.json with review notes in
+references/style-references.md). Added a rule against presenting test
+or placeholder content as real UI content. Version 1.1.0.
